@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Testing on hartje.io</title>
+    <link>http://localhost:1313/tags/testing/</link>
+    <description>Recent content in Testing on hartje.io</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 22 Oct 2022 09:45:54 -0500</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/testing/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>K6</title>
+      <link>http://localhost:1313/blog/k6/</link>
+      <pubDate>Sat, 22 Oct 2022 09:45:54 -0500</pubDate>
+      <guid>http://localhost:1313/blog/k6/</guid>
+      <description>&lt;h2 id=&#34;summary&#34;&gt;Summary&lt;/h2&gt;&#xA;&lt;p&gt;Over the years, HTTP driven benchmark testing has seen many contenders come and go. Tools in this space include &lt;code&gt;siege&lt;/code&gt;, &lt;code&gt;apache bench&lt;/code&gt;, &lt;code&gt;bees with machine guns&lt;/code&gt;, and many more. These sorts of tests are not only great for load testing, but they also can be used to help find bottlenecks in web application stacks, stress monitoring and observability tools, and can be used for chaos and reliabiity testing.&lt;/p&gt;&#xA;&lt;p&gt;Recently, one contender from a prominent observability company has risen above the rest to become one of the defacto load testing tools. &lt;a href=&#34;https://k6.io/&#34;&gt;Grafana&amp;rsquo;s K6&lt;/a&gt; is an open source, extensible load testing tool. Find it on &lt;a href=&#34;https://github.com/grafana/k6&#34;&gt;github&lt;/a&gt; if you&amp;rsquo;d like to browse the source. The tests are driven by javascript scripts and the k6 testing tool.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

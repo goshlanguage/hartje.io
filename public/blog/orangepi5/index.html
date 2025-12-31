@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+      <meta charset="utf-8">
+      <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+          <link rel="icon" type="image/png" href="/images/terminalIcon.png" sizes="16x16 32x32">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/brands.min.css" integrity="sha512-WxpJXPm/Is1a/dzEdhdaoajpgizHQimaLGL/QqUIAjIihlQqlPQb1V9vkGs9+VzXD7rgI6O+UsSKl4u5K36Ydw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<link rel="stylesheet" href="/css/terminal.css">
+
+      <title>OrangePi 5</title>
+  </head>
+  <body>
+
+    <div class="container-fluid">
+      
+      <div class="row">
+        <div id="terminal">
+            <div class="toolbar">
+            <a href="/"><img src="/images/terminalIcon.png" alt="terminal window" width="20" height="20"></a>
+            <span id="titleWindow">
+                <center>
+                  ryan@hartje.io
+                </center>
+            </span>
+            <ul>
+                <li>
+                <i class="icon-remove-sign" id="closeTerminal"></i>
+                </li>
+                <li>
+                <i class="icon-minus-sign minimizeTerminal"></i>
+                </li>
+            </ul>
+            </div>
+
+            <div class="terminalWindow">
+              <div class="row">
+
+              
+<div class="terminal">
+  <article>
+    <h1>OrangePi 5</h1>
+    <p>The original Raspberry Pi released on February 29, 2012 <sup>[1]</sup>, at an astounding $35 USD. A low cost, credit card sized computer redefined what was possible for educational computation and ignited innovation in homebrew, homelab, and hacker communities worldwide.</p>
+<p>Since then, copycat clones have pushed the form factors smaller, enhanced hardware capabilities, and added new features with every generation. By 2025, it&rsquo;s possible to get a full blown ARM64 server with enterprise features for under $500 USD. For example, the <a href="https://radxa.com/products/rock5/5itxp">Radxa Rock5 ITX+</a>.</p>
+<p>In my homelab, I run a fleet of over 30 RK3588 boards from the Pine RockPro64 to the Orangepi5. Managing Kubernetes and building a Ceph cluster on these boards has been full of challenges, but also full of learning. Among them, my favorite board is the Orange Pi5 (v1.2). Let’s dive in.</p>
+<h2 id="the-hardware">The Hardware</h2>
+<p><img src="/images/2025/orangepi5-topdown.png" alt="OrangePi 5 Top Down"></p>
+<h2 id="debug">Debug</h2>
+<p>Debugging the Orangepi5 is made somewhat easy by it&rsquo;s seperate 3 pin UART pinout.</p>
+<p><img src="/images/opi5-pinout.png" alt="orange pi 5 1.2 pinout"></p>
+<p>To properly utilize this, you will need a USB to UART that supports <code>1500000</code> baud connections. The CH340 chipset is popular for this. Here&rsquo;s a <a href="https://cdn.sparkfun.com/datasheets/Dev/Arduino/Other/CH340DS1.PDF">datasheet</a> in case you want to build one from scratch. They are also readily available on Amazon/Alibaba (search CH340).</p>
+<p>You will likely need to install the CH340 driver to utilize this. See <a href="https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers/linux">Sparkfun</a> for more information.</p>
+<p>Once you wire it up, and plug it in, you can use screen to initiate a connection, eg:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>screen /dev/ttyUSB0 <span style="color:#ae81ff">1500000</span>
+</span></span></code></pre></div><blockquote>
+<p>NOTE: Your device may use a different name</p>
+</blockquote>
+<h2 id="rk3588-npus">RK3588 NPUs</h2>
+<p>The Orangepi5 comes with an NPU capable of 6 TOPS, or Tera Operations per Second. This can be consumed by either running a model that has been converted using the RKLLM-Toolkit, or by writing your own code. For this, <code>rknn</code> is a Rockchip specific nueral network implementation that can be found at <a href="https://github.com/airockchip/rknn-toolkit2/">github.com/airockchip/rknn-toolkit2</a>.</p>
+<p>To install it, you may be able to get up and running with:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-sh" data-lang="sh"><span style="display:flex;"><span>sudo apt-get update
+</span></span><span style="display:flex;"><span>sudo apt-get install cmake python3 python3-dev python3-pip libxslt1-dev zlib1g zlib1g-dev libglib2.0-0 libsm6 libgl1-mesa-glx libprotobuf-dev gcc
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>pip install rknn-toolkit2
+</span></span></code></pre></div><p>For more detailed installation instructions, see <a href="https://docs.radxa.com/en/rock5/rock5b/app-development/rknn_install">Radxa</a>.</p>
+<p>Once installed, you can begin to play around with the SDK:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">from</span> rknn.api <span style="color:#f92672">import</span> RKNN
+</span></span></code></pre></div><p>See also, <a href="https://wiki.luckfox.com/Luckfox-Pico-Plus-Mini/RKNN/">Luckfox</a> has a good explanation of exporting other models, like YOLO5 for use on these NPUs.</p>
+<h2 id="references">References</h2>
+<p>[1] <a href="https://enwikipedia.org/wiki/Raspberry_Pi">Raspberry Pi - Wikipedia</a></p>
+
+  </article>
+</div>
+
+
+            </div> 
+                
+          </div>
+        </div>
+      </div> 
+    </div>
+  </body>
+</html>
